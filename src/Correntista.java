@@ -7,29 +7,28 @@
  *
  * @author Scaccia Lorenzo
  */
-class Correntista extends Thread{
-    ContoCorrente conto;
-    int saldo;
-    int noperazioni;
+public class Correntista implements Runnable {
+    private String nome;
+    private ContoCorrente conto;
+    private int numeroOperazioni;
 
-    /**
-     * creazione del Correntista della banca associato ad un ContoCorrente
-     *
-     * @param c
-     */
-    Correntista(ContoCorrente c){
-        conto = c;
-        noperazioni = 4;
+    public Correntista(String nome, ContoCorrente conto, int numeroOperazioni) {
+        this.nome = nome;
+        this.conto = conto;
+        this.numeroOperazioni = numeroOperazioni;
     }
 
     @Override
-    public void run(){
-        int i = 0;
-        while(i < noperazioni){
-            conto.deposito(100);
-            conto.prelievo(200);
-            i++;
-        }
+    public void run() {
+        for (int i = 0; i < numeroOperazioni; i++) {
+            int scelta = (int) (Math.random() * 2);
+            int importo = (int) (Math.random() * 91) + 10;
 
+            if (scelta == 0) {
+                conto.versa(nome, importo);
+            } else {
+                conto.preleva(nome, importo);
+            }
+        }
     }
 }

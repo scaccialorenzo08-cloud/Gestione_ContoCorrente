@@ -11,53 +11,68 @@ import java.util.logging.Logger;
  *
  * @author Scaccia Lorenzo
  */
-class ContoCorrente{
-    protected int saldo;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 
-    /**
-     * apertura conto con saldo iniziale
-     *
-     * @param saldo
-     */
-    public ContoCorrente(int saldo)
-    {
-        this.saldo=saldo;
+public class ContoCorrente {
+    private int saldo;
+    private String movimenti;
+
+    public ContoCorrente(int saldoIniziale) {
+        this.saldo = saldoIniziale;
+        this.movimenti = "Saldo iniziale: " + saldoIniziale + " euro\n";
     }
 
-    /**
-     * lettura saldo conto
-     *
-     * @return saldo
-     */
-    int getSaldo()
-    {
-        return saldo;
-    }
+    // synchronized
+    public synchronized void preleva(String nomeCorrentista, int importo) {
+        System.out.println(nomeCorrentista + " vuole prelevare " + importo +
+                " euro. (Saldo attuale: " + saldo + ")");
 
-    /**
-     * deposito di una sommma data
-     *
-     * @param somma
-     */
-    synchronized void deposito(int somma){
-        saldo+=somma;
-        System.out.println(Thread.currentThread() + " Deposito:"+somma+" saldo:"+saldo);
-    }
+        try {
+            Thread.sleep(1500); // Pausa per testare la concorrenza
+        } catch (InterruptedException e) {
+            System.err.println("Errore durante il prelievo: " + e.getMessage());
+        }
 
-    /**
-     * prelievo di una somma data se disponibile
-     *
-     * @param somma
-     */
-    synchronized void prelievo(int somma){
-        if(saldo>=somma){
-            saldo-=somma;
-            System.out.println(Thread.currentThread() + " Prelievo:"+somma+" saldo:"+saldo);
+        if (saldo >= importo) {
+            saldo = saldo - importo;
+            String frase = nomeCorrentista + " ha prelevato " + importo + " euro. Saldo rimanente: " + saldo;
+            System.out.println("-> " + frase);
+            movimenti = movimenti + frase + "\n";
+        } else {
+            String frase = "Saldo insufficiente per " + nomeCorrentista + " (richiesti " + importo + " euro). Prelievo annullato";
+            System.out.println("-> " + frase);
+            movimenti = movimenti + frase + "\n";
         }
     }
 
-    synchronized void stampaSaldo(){
-        System.out.println("il tuo saldo è di:"saldo"$")
+    public synchronized void versa(String nomeCorrentista, int importo) {
+        System.out.println(nomeCorrentista + " sta versando " + importo + " euro");
 
+        try {
+            Thread.sleep(1500);
+        } catch (InterruptedException e) {
+            System.err.println("Errore durante il versamento: " + e.getMessage());
+        }
+
+        saldo = saldo + importo;
+        String frase = nomeCorrentista + " ha versato " + importo + " euro. Saldo attuale: " + saldo;
+        System.out.println("-> " + frase);
+        movimenti = movimenti + frase + "\n";
+    }
+
+    public synchronized int getSaldo() {
+        return saldo;
+    }
+
+    public synchronized void stampaMovimenti(String nomeFile) {
+        // Uso del try-with-resources con BufferedWriter
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(nomeFile))) {
+            writer.write(movimenti);
+            System.out.println("Storico salvato nel file: " + nomeFile);
+        } catch (IOException e) {
+            System.err.println("Errore nella scrittura del file: " + e.getMessage());
+        }
     }
 }

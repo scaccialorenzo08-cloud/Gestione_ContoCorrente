@@ -1,0 +1,10 @@
+Saldo iniziale: 400 euro
+fabio ha versato 90 euro. Saldo attuale: 490
+fabio ha prelevato 78 euro. Saldo rimanente: 412
+fabio ha versato 12 euro. Saldo attuale: 424
+marco ha prelevato 40 euro. Saldo rimanente: 384
+marco ha versato 66 euro. Saldo attuale: 450
+marco ha prelevato 80 euro. Saldo rimanente: 370
+andrea ha prelevato 28 euro. Saldo rimanente: 342
+andrea ha prelevato 16 euro. Saldo rimanente: 326
+andrea ha versato 88 euro. Saldo attuale: 414

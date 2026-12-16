@@ -1,0 +1,7 @@
+Saldo iniziale: 80 euro
+pp ha prelevato 33 euro. Saldo rimanente: 47
+Saldo insufficiente per pp (richiesti 78 euro). Prelievo annullato
+pp ha prelevato 47 euro. Saldo rimanente: 0
+cc ha versato 67 euro. Saldo attuale: 67
+cc ha versato 30 euro. Saldo attuale: 97
+cc ha versato 52 euro. Saldo attuale: 149
